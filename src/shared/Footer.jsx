@@ -28,10 +28,10 @@ const Footer = () => {
 
                   </ul>
               </div>
-              <div class="footer-brand">
+              <div className="footer-brand">
                   <h3>A PRODUCT OF</h3>
                   <a href="https://www.codesquad.org" target="_blank" rel="noopener noreferrer">
-                      <img src="/images/CodeSquad-logo-a.png" alt="CodeSquad Logo"/>
+                      <img src="/images/CodeSquad-logo.jpg" alt="CodeSquad Logo"/>
                   </a>
               </div>
  </footer>

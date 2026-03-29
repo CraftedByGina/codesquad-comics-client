@@ -4,8 +4,8 @@ const Create = () => {
         <>
             <main className="container">
                 <h1>Create New Comic</h1>
-                <p>Fill out the htmlForm below to add a new comic to the collection.</p>
-                <htmlForm action="#" method="POST" className="create-htmlForm">
+                <p>Fill out the form below to add a new comic to the collection.</p>
+                <form action="#" method="POST" className="create-form">
                     <div>
                         <label htmlFor="title">Title:</label>
                         <input type="text" id="title" name="title" placeholder="Title" required />
@@ -46,7 +46,7 @@ const Create = () => {
                         <textarea id="synopsis" name="synopsis" placeholder="Enter comic synopsis" rows="4" cols="50"></textarea>
                     </div>
                     <button type="submit">Submit</button>
-                </htmlForm>
+                </form>
             </main>
         </>
     )

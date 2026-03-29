@@ -1,3 +1,4 @@
+import booksData from "/data/books";
 
 const Admin = () => {
     return (
@@ -21,14 +22,14 @@ const Admin = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            {/* <tr>
                                 <td>Batman</td>
                                 <td>Bob Kane</td>
                                 <td>DC Comics</td>
                                 <td>Superhero</td>
                                 <td>32</td>
                                 <td>5/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr>
                             <tr>
                                 <td>Black Panther</td>
@@ -38,7 +39,7 @@ const Admin = () => {
                                 <td>32</td>
                                 <td>4/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -50,7 +51,7 @@ const Admin = () => {
                                 <td>232</td>
                                 <td>5/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -62,7 +63,7 @@ const Admin = () => {
                                 <td>192</td>
                                 <td>4/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -74,7 +75,7 @@ const Admin = () => {
                                 <td>128</td>
                                 <td>4/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -86,7 +87,7 @@ const Admin = () => {
                                 <td>128</td>
                                 <td>5/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -98,7 +99,7 @@ const Admin = () => {
                                 <td>192</td>
                                 <td>5/5</td>
                                 <td>
-                                    <button onclick="location.href='update.html'">Edit</button>
+                                    <button onClick="location.href='update.html'">Edit</button>
                                     <button>Delete</button>
                                 </td>
                             </tr>
@@ -109,7 +110,7 @@ const Admin = () => {
                                 <td>Graphic Novel</td>
                                 <td>272</td>
                                 <td>4/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr>
                             <tr>
                                 <td>Queer</td>
@@ -118,7 +119,7 @@ const Admin = () => {
                                 <td>Graphic Novel</td>
                                 <td>256</td>
                                 <td>4/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr>
                             <tr>
                                 <td>The Walking Dead</td>
@@ -127,7 +128,7 @@ const Admin = () => {
                                 <td>Horror</td>
                                 <td>32</td>
                                 <td>4/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr>
                             <tr>
                                 <td>Wake</td>
@@ -136,7 +137,7 @@ const Admin = () => {
                                 <td>Graphic Novel</td>
                                 <td>208</td>
                                 <td>5/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr>
                             <tr>
                                 <td>Watchmen</td>
@@ -145,8 +146,22 @@ const Admin = () => {
                                 <td>Superhero</td>
                                 <td>416</td>
                                 <td>5/5</td>
-                                <td><button onclick="location.href='update.html'">Edit</button> <button>Delete</button></td>
-                            </tr>
+                                <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
+                            </tr> */}
+                            {booksData.map((book, index) => (
+                                <tr key={index}>
+                                    <td>{book.title}</td>
+                                    <td>{book.author}</td>
+                                    <td>{book.publisher}</td>
+                                    <td>{book.genre}</td>
+                                    <td>{book.pages}</td>
+                                    <td>{book.rating}/5</td>
+                                    <td>
+                                        <button>Edit</button>
+                                        <button>Delete</button>
+                                    </td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </div>
@@ -154,5 +169,6 @@ const Admin = () => {
         </>
     )
 }
+
 
 export default Admin

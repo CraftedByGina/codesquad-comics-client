@@ -4,7 +4,7 @@ const Header = () => {
   <>
     <header>
               <a href="#">
-                  <img src="/images/CodeSquad-Comics-logo.png" alt="CodeSquad Comics Logo"/>
+                  <img src="/images/CodeSquad-logo.jpg" alt="CodeSquad Comics Logo"/>
               </a>
               <nav>
                   <ul>
