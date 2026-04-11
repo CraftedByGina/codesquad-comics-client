@@ -1,6 +1,13 @@
+import { useEffect, useState } from "react"
 import booksData from "/data/books.js"
 
 const Home = () => {
+    const [books, setBooks] = useState([])
+
+    useEffect(() => {
+        setBooks(booksData)
+    }, [])
+
     return (
         <>
             <main>
@@ -128,16 +135,15 @@ const Home = () => {
                                 <p>Rating: 4/5</p>
                                 <a className="details-link" href="#">Details</a>
                             </div> */}
-                            {booksData.map((book, index) => (
-                                <div className="comic-card" key={index}>
+                            {books.map((book) => (
+                                <div className="comic-card" key={book._id}>
                                     <a href={ "#"}>
                                         <img src={book.imageUrl} alt={book.title} />
                                     </a>
                                     <h3>{book.title}</h3>
                                     <p>by {book.author}</p>
                                     <p>Rating: {book.rating}/5</p>
-                                    <a className="details-link" href={
-                                        "#"}>
+                                    <a className="details-link" href={"#"}>
                                         Details
                                     </a>
                                 </div>

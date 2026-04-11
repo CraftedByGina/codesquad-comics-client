@@ -1,6 +1,13 @@
-import booksData from "/data/books";
+import { useEffect, useState } from "react";
+import booksData from "/data/books.js";
 
 const Admin = () => {
+    const [books, setBooks] = useState([]);
+
+    useEffect(() => {
+        setBooks(booksData);
+    }, []);
+
     return (
         <>
             <main className="container">
@@ -148,8 +155,8 @@ const Admin = () => {
                                 <td>5/5</td>
                                 <td><button onClick="location.href='update.html'">Edit</button> <button>Delete</button></td>
                             </tr> */}
-                            {booksData.map((book, index) => (
-                                <tr key={index}>
+                            {books.map((book) => (
+                                <tr key={book._id}>
                                     <td>{book.title}</td>
                                     <td>{book.author}</td>
                                     <td>{book.publisher}</td>

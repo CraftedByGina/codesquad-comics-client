@@ -1,11 +1,23 @@
 
 const Create = () => {
+    const handleSubmit = (event) => {
+        event.preventDefault()
+        console.log("Create form submitHandler ran:")
+        console.log(event.target.title.value)
+        console.log(event.target.author.value)
+        console.log(event.target.publisher.value)
+        console.log(event.target.genre.value)
+        console.log(event.target.pages.value)
+        console.log(event.target.rating.value)
+        console.log(event.target.synopsis.value)
+    }
+
     return (
         <>
             <main className="container">
                 <h1>Create New Comic</h1>
                 <p>Fill out the form below to add a new comic to the collection.</p>
-                <form action="#" method="POST" className="create-form">
+                <form action="#" method="POST" className="create-form" onSubmit={handleSubmit}>
                     <div>
                         <label htmlFor="title">Title:</label>
                         <input type="text" id="title" name="title" placeholder="Title" required />
@@ -43,7 +55,7 @@ const Create = () => {
                     </div>
                     <div>
                         <label htmlFor="synopsis">Synopsis:</label>
-                        <textarea id="synopsis" name="synopsis" placeholder="Enter comic synopsis" rows="4" cols="50"></textarea>
+                        <textarea id="synopsis" name="synopsis" placeholder="Enter comic synopsis" rows="4" cols="50" required></textarea>
                     </div>
                     <button type="submit">Submit</button>
                 </form>

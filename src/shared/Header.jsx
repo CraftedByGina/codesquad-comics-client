@@ -1,5 +1,5 @@
 
-const Header = () => {
+const Header = ({ user, setUser }) => {
   return (
   <>
     <header>
