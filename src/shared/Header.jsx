@@ -1,16 +1,22 @@
 
+import { Link } from "react-router-dom"
+
 const Header = ({ user, setUser }) => {
   return (
   <>
     <header>
-              <a href="#">
+              <Link to="/">
                   <img src="/images/CodeSquad-logo.jpg" alt="CodeSquad Comics Logo"/>
-              </a>
+              </Link>
               <nav>
                   <ul>
-                      <li><a href="#">Home</a></li>
-                      <li><a href="#">About</a></li>
-                      <li><a href="#">Login</a></li>
+                      <li><Link to="/">Home</Link></li>
+                      <li><Link to="/about">About</Link></li>
+                      <li><Link to="/admin">Admin</Link></li>
+                      <li><Link to="/create">Create</Link></li>
+                      <li><Link to="/update">Update</Link></li>
+                      <li><Link to="/login">Login</Link></li>
+                      <li><Link to="/signup">Signup</Link></li>
                   </ul>
               </nav>
     </header>

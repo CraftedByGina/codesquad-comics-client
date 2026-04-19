@@ -8,6 +8,7 @@ import Login from './components/Login'
 import Signup from './components/Signup'
 import Footer from './shared/Footer'
 import Header from './shared/Header'
+import { Routes, Route } from "react-router-dom"
 
 
 function App() {
@@ -15,18 +16,21 @@ function App() {
 
   return (
     <>
-    <div className = "App">
-      <Header user={user} setUser={setUser} />
-      <Home />
-      <About />
-      <Admin />
-      <Create />
-      <Update />
-      <Login user={user} setUser={setUser} />
-      <Signup user={user} setUser={setUser} />
-      <Footer />
-    </div>
-    
+      <div className="App">
+        <Header user={user} setUser={setUser} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/create" element={<Create />} />
+          <Route path="/update" element={<Update />} />
+          <Route path="/login" element={<Login user={user} setUser={setUser} />} />
+          <Route path="/signup" element={<Signup user={user} setUser={setUser} />} />
+        </Routes>
+
+        <Footer />
+      </div>
+
     </>
   )
 }

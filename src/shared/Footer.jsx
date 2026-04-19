@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom"
+
 const Footer = () => {
   return (
  <>
@@ -13,9 +15,9 @@ const Footer = () => {
               <div>
                   <h3>LINKS</h3>
                   <ul>
-                      <li><a href="#">Home</a></li>
-                      <li><a href="#">About</a></li>
-                      <li><a href="#">Login</a></li>
+                      <li><Link to="/">Home</Link></li>
+                      <li><Link to="/about">About</Link></li>
+                      <li><Link to="/login">Login</Link></li>
                   </ul>
               </div>
 
