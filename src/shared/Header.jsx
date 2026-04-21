@@ -1,7 +1,28 @@
 
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 const Header = ({ user, setUser }) => {
+  const navigate = useNavigate();
+
+  const handleLogout = (event) => {
+    event.preventDefault()
+
+    fetch("https://course-project-codesquad-comics-server.onrender.com/logout", {
+      method: "POST",
+    })
+      .then((response) => response.json())
+      .then((responseData) => {
+        console.log(responseData)
+        setUser({})
+        localStorage.removeItem("user")
+        navigate("/")
+      })
+      .catch((error) => {
+        console.log(error)
+        navigate("/admin")
+      })
+  }
+
   return (
   <>
     <header>
@@ -12,11 +33,14 @@ const Header = ({ user, setUser }) => {
                   <ul>
                       <li><Link to="/">Home</Link></li>
                       <li><Link to="/about">About</Link></li>
-                      <li><Link to="/admin">Admin</Link></li>
-                      <li><Link to="/create">Create</Link></li>
-                      <li><Link to="/update">Update</Link></li>
-                      <li><Link to="/login">Login</Link></li>
-                      <li><Link to="/signup">Signup</Link></li>
+                      {user.username ? (
+                        <>
+                          <li><Link to="/admin">Admin</Link></li>
+                          <li><a href="#" onClick={handleLogout}>Logout</a></li>
+                        </>
+                      ) : (
+                        <li><Link to="/login">Login</Link></li>
+                      )}
                   </ul>
               </nav>
     </header>

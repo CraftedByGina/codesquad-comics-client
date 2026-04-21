@@ -66,8 +66,8 @@ const Admin = () => {
                                     <td>{book.pages}</td>
                                     <td>{book.rating}/5</td>
                                     <td>
-                                        <Link to="/update">
-                                            <button type="button">Edit</button>
+                                        <Link to={`/update/${book._id}`}>
+                                            <button type="button">Update</button>
                                         </Link>
                                         <button type="button" onClick={() => handleDelete(book._id)}>Delete</button>
                                     </td>

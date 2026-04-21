@@ -1,13 +1,33 @@
 
 
+import { useNavigate } from "react-router-dom";
+
 const Signup = ({ user, setUser }) => {
+    const navigate = useNavigate();
+
     const handleSubmit = (event) => {
         event.preventDefault()
-        console.log("Signup form submitHandler ran.")
-        console.log(event.target.firstname.value)
-        console.log(event.target.lastname.value)
-        console.log(event.target.email.value)
-        console.log(event.target.password.value)
+
+        const body = {
+            username: event.target.email.value,
+            password: event.target.password.value,
+        }
+
+        fetch("https://course-project-codesquad-comics-server.onrender.com/signup", {
+            method: "POST",
+            body: JSON.stringify(body),
+        })
+            .then((response) => response.json())
+            .then((responseData) => {
+                const userData = responseData.data || responseData || user
+                console.log("Signup successful:", responseData)
+                setUser(userData)
+                localStorage.setItem("user", JSON.stringify(userData))
+                navigate("/admin")
+            })
+            .catch((error) => {
+                console.log("Signup error:", error)
+            })
     }
 
     return (

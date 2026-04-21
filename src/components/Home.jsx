@@ -42,7 +42,7 @@ const Home = () => {
                             {books.map((book) => (
                                 <div className="comic-card" key={book._id}>
                                     <a href={"#"}>
-                                        <img src={book.imageUrl} alt={book.title} />
+                                        <img src={book.imageUrl?.startsWith("http") ? book.imageUrl : `/images/${book.imageUrl}`} alt={book.title} />
                                     </a>
                                     <h3>{book.title}</h3>
                                     <p>by {book.author}</p>

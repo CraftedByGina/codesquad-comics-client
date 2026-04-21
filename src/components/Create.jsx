@@ -1,15 +1,34 @@
 
+import { useNavigate } from "react-router-dom";
+
 const Create = () => {
+    const navigate = useNavigate();
+
     const handleSubmit = (event) => {
         event.preventDefault()
-        console.log("Create form submitHandler ran:")
-        console.log(event.target.title.value)
-        console.log(event.target.author.value)
-        console.log(event.target.publisher.value)
-        console.log(event.target.genre.value)
-        console.log(event.target.pages.value)
-        console.log(event.target.rating.value)
-        console.log(event.target.synopsis.value)
+
+        const body = {
+            title: event.target.title.value,
+            author: event.target.author.value,
+            publisher: event.target.publisher.value,
+            genre: event.target.genre.value,
+            pages: event.target.pages.value,
+            rating: event.target.rating.value,
+            synopsis: event.target.synopsis.value,
+        }
+
+        fetch("https://course-project-codesquad-comics-server.onrender.com/api/books/create", {
+            method: "POST",
+            body: JSON.stringify(body),
+        })
+            .then((response) => response.json())
+            .then((responseData) => {
+                console.log("Book created successfully:", responseData)
+                navigate("/admin")
+            })
+            .catch((error) => {
+                console.log("Error creating book:", error)
+            })
     }
 
     return (
